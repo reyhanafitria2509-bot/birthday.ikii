@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Ikii! ❤️</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #ffe5ec, #ffc2d1); min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; position: relative; }
+        .decorations { position: absolute; width: 100%; height: 100%; overflow: hidden; top: 0; left: 0; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; color: #ff4d6d; font-size: 24px; animation: floatUp 6s infinite linear; opacity: 0.6; bottom: -50px; }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) scale(1.3) rotate(360deg); opacity: 0; }
+        }
+        .container { background: rgba(255, 255, 255, 0.95); width: 90%; max-width: 450px; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2); text-align: center; z-index: 10; display: none; border: 3px solid #ffb3c1; animation: fadeIn 0.5s ease-in-out forwards; }
+        .container.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        h1 { color: #ff4d6d; margin-bottom: 10px; font-size: 24px; }
+        h2 { color: #ff758f; margin-bottom: 15px; font-size: 20px; }
+        p { color: #594a4e; line-height: 1.6; margin-bottom: 15px; font-size: 15px; }
+        .meta-info { background: #fff0f3; padding: 12px; border-radius: 10px; margin-bottom: 20px; border-left: 5px solid #ff4d6d; font-weight: bold; font-size: 14px; color: #ff4d6d; display: flex; justify-content: space-between; }
+        .calendar { background: #fff; border: 2px solid #ff4d6d; border-radius: 12px; width: 130px; margin: 0 auto 25px; overflow: hidden; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.1); }
+        .cal-head { background: #ff4d6d; color: white; padding: 6px; font-size: 12px; font-weight: bold; letter-spacing: 1px; }
+        .cal-body { padding: 15px 10px; font-size: 28px; font-weight: bold; color: #333; }
+        .game-box { background: #fff0f3; padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px dashed #ff758f; }
+        .btn { background: #ff4d6d; color: white; border: none; padding: 12px 24px; font-size: 15px; border-radius: 25px; cursor: pointer; transition: 0.3s; font-weight: bold; box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3); width: 100%; margin-top: 10px; }
+        .btn:hover { background: #ff758f; transform: translateY(-2px); }
+        .btn:disabled { background: #cbd5e1; cursor: not-allowed; box-shadow: none; color: #94a3b8; }
+        .btn-guess { background: #fff; color: #ff4d6d; border: 2px solid #ff4d6d; padding: 8px 16px; font-size: 14px; border-radius: 10px; cursor: pointer; margin: 5px; font-weight: bold; transition: 0.2s; }
+        .btn-guess:hover { background: #ff4d6d; color: white; }
+        .heart-clicker { font-size: 45px; cursor: pointer; display: inline-block; transition: transform 0.1s; user-select: none; margin: 10px 0; }
+        .heart-clicker:active { transform: scale(0.8); }
+        .ucapan-card { background: white; padding: 18px; border-radius: 15px; margin-bottom: 15px; text-align: left; border-left: 5px solid #ff758f; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+        .ucapan-card h3 { color: #ff4d6d; margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+        .ucapan-card p { font-size: 14px; color: #4a4a4a; line-height: 1.5; margin: 0; }
+        .cake-container { position: relative; height: 160px; margin: 30px auto 20px; width: 160px; cursor: pointer; }
+        .cake { position: absolute; bottom: 0; width: 160px; height: 85px; background: #fcd34d; border-radius: 14px 14px 0 0; box-shadow: inset 0 -10px 0 #f59e0b, 0 5px 15px rgba(0,0,0,0.08); transition: 0.5s; }
+        .cake::before { content: ''; position: absolute; top: 25px; width: 100%; height: 15px; background: #ff758f; }
+        .candle { position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%); width: 12px; height: 35px; background: #60a5fa; border-radius: 4px; transition: 0.3s; }
+        .flame { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 12px; height: 18px; background: #f97316; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: flicker 0.1s infinite alternate; }
+        @keyframes flicker { 0% { transform: translateX(-50%) scale(1); background: #fb923c;} 100% { transform: translateX(-50%) scale(1.1); background: #ef4444;} }
+        .candle.blown .flame { display: none; }
+        .cake.cut { transform: scaleX(0.85) skewX(4deg); opacity: 0.9; }
+        .confetti { position: absolute; width: 8px; height: 8px; animation: confettiFall 2.5s linear forwards; top: -10px; z-index: 5; border-radius: 50%; }
+        @keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="decorations" id="decorations"></div>
+    <!-- SLIDE 1 -->
+    <div class="container active" id="slide1">
+        <div class="meta-info">
+            <span>Pengirim: <b>ipii</b></span>
+            <span>Untuk: <b>ikii</b></span>
+        </div>
+        <div class="calendar">
+            <div class="cal-head">JULI 2026</div>
+            <div class="cal-body">07</div>
+        </div>
+        <h2>Selesaikan 2 Tantangan!</h2>
+        <p>Mainkan dua mini game di bawah ini untuk membuka ucapan spesial dari ipii ✨</p>
+        <div class="game-box">
+            <p><strong>Game 1: Ketuk Hati ❤️</strong></p>
+            <p>Ketuk hati ini sampai penuh! (<span id="click-count">0</span>/10)</p>
+            <div class="heart-clicker" id="heartBtn" onclick="clickHeart()">❤️</div>
+        </div>
+        <div class="game-box">
+            <p><strong>Game 2: Angka Keberuntungan</strong></p>
+            <p>Pilih angka rahasia antara 1 sampai 3:</p>
+            <button class="btn-guess" onclick="guessNum(1)">1</button>
+            <button class="btn-guess" onclick="guessNum(2)">2</button>
+            <button class="btn-guess" onclick="guessNum(3)">3</button>
+            <p id="game2-status" style="margin-top:8px; font-weight:bold; color:#ff4d6d; font-size:14px;"></p>
+        </div>
+        <button class="btn" id="next1" disabled onclick="nextSlide(2)">Buka Slide Selanjutnya 🔒</button>
+    </div>
+    <!-- SLIDE 2 -->
+    <div class="container" id="slide2">
+        <h1>Hari Spesialmu! 🎂</h1>
+        <p style="font-size: 16px; font-weight: bold; color: #ff4d6d; margin-bottom: 20px;">Happy Birthday Ikiii ✨</p>
+        <div class="ucapan-card">
+            <h3>Kolom Pertama (Ucapan Selamat)</h3>
+            <p>"selamat ulang tahun ke 19 ikiii,semoga panjang umur,sehat selalu,lancar rezekinya,di mudahkan segala urusannya"</p>
+        </div>
+        <div class="ucapan-card">
+            <h3>Kolom Kedua (Harapan dari Aku)</h3>
+            <p>"di hari ulang tahun kamu ini,semoga kamu bahagia,di hari hari selanjutnya kamu juga menemukan kebahagiaan dan selalu mendapatkan keberuntungan,selalu semangat buat jalanin hari harinya,di jauhkan dari hal hal yang membuat kamu sakit dan kecewa,uda nambah umur,dan nambah dewasa,kurangin juga sifat ngeyelnya".</p>
+        </div>
+        <button class="btn" onclick="nextSlide(3)">Lanjut ke Kejutan Kue ➡️</button>
+    </div>
+    <!-- SLIDE 3 -->
+    <div class="container" id="slide3">
+        <h1>Tiup Lilin & Potong Kue 🎂</h1>
+        <p id="instruction-text" style="font-weight: bold; color: #ff4d6d;">Sentuh lilin untuk meniupnya!</p>
+        <div class="cake-container">
+            <div class="candle" id="candle" onclick="blowCandle()">
+                <div class="flame"></div>
+            </div>
+            <div class="cake" id="cake" onclick="cutCake()"></div>
+        </div>
+        <div id="final-message" style="display: none;">
+            <h2>Terima Kasih Banyak! ❤️</h2>
+            <p style="margin-top: 10px;">Terima kasih sudah ada sampai hari ini, selamat merayakan umur 19-mu dengan bahagia. Semoga semua harapan baik kita terkabul ya!</p>
+            <p style="font-size: 24px; margin-top: 10px;">🎉🥳🎈</p>
+        </div>
+    </div>
+    <script>
+        const decor = document.getElementById('decorations');
+        function createHeart() {
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = ['❤️','💖','💕'][Math.floor(Math.random()*3)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            decor.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+        let game1Cleared = false, game2Cleared = false, clickProgress = 0;
+        const targetNumber = Math.floor(Math.random() * 3) + 1; 
+        function clickHeart() {
+            if(game1Cleared) return;
+            clickProgress++;
+            document.getElementById('click-count').innerText = clickProgress;
+            document.getElementById('heartBtn').style.transform = `scale(${1 + clickProgress*0.08})`;
+            if(clickProgress >= 10) { game1Cleared = true; document.getElementById('heartBtn').innerHTML = '💖 (Selesai!)'; document.getElementById('heartBtn').style.transform = 'scale(1)'; checkGames(); }
+        }
+        function guessNum(num) {
+            if(game2Cleared) return;
+            if(num === targetNumber) { game2Cleared = true; document.getElementById('game2-status').innerText = "Tebakan Benar! 🎉"; document.getElementById('game2-status').style.color = "green"; checkGames(); }
+            else { document.getElementById('game2-status').innerText = "Bukan yang ini, coba lagi! 🤔"; }
+        }
+        function checkGames() { if(game1Cleared && game2Cleared) { const nextBtn = document.getElementById('next1'); nextBtn.disabled = false; nextBtn.innerText = "Buka Slide Selanjutnya 🔓"; nextBtn.style.background = "#2ecc71"; } }
+        function nextSlide(slideNum) { document.querySelectorAll('.container').forEach(c => c.classList.remove('active')); document.getElementById('slide' + slideNum).classList.add('active'); }
+        let candleBlown = false;
+        function blowCandle() { if(candleBlown) return; candleBlown = true; document.getElementById('candle').classList.add('blown'); document.getElementById('instruction-text').innerText = "Hore! Sekarang sentuh kuenya untuk memotong! 🔪"; makeConfetti(); }
+        function cutCake() { if(!candleBlown) { alert("Tiup lilinnya dulu dong! 😉"); return; } document.getElementById('cake').classList.add('cut'); document.getElementById('instruction-text').style.display = 'none'; document.getElementById('final-message').style.display = 'block'; makeConfetti(); }
+        function makeConfetti() {
+            for(let i=0; i<40; i++) {
+                let conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = ['#ff4d6d','#ff758f','#ffb3c1','#fcd34d','#60a5fa'][Math.floor(Math.random()*5)];
+                conf.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 2500);
+            }
+        }
+    </script>
+</body>
+</html>
